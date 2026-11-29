@@ -6,8 +6,10 @@
 
 [node name="Main" type="Node2D"]
 
+[node name="Envi" parent="." instance=ExtResource("2_envi")]
+
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(150, 300)
 
-[node name="Envi" parent="." instance=ExtResource("2_envi")]
+
 
