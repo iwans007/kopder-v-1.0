@@ -1,8 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="PackedScene" path="res://scene/player.tscn" id="1_player"]
 
 [ext_resource type="PackedScene" path="res://scene/envi.tscn" id="2_envi"]
+
+[ext_resource type="PackedScene" path="res://scene/hud.tscn" id="3_hud"]
 
 [node name="Main" type="Node2D"]
 
@@ -11,5 +13,6 @@
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(150, 300)
 
+[node name="hud" parent="." instance=ExtResource("3_hud")]
 
 
