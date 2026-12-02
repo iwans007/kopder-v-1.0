@@ -1,14 +1,13 @@
-extends Control
+extends Button
 
 func _ready() -> void:
-	_fit_to_viewport()
-	get_viewport().size_changed.connect(_fit_to_viewport)
+	pressed.connect(_on_jump_button_pressed)
 
-func _fit_to_viewport() -> void:
-	var vp_size := get_viewport_rect().size
-	anchor_left = 0.0
-	anchor_top = 0.0
-	anchor_right = 1.0
-	anchor_bottom = 1.0
-	position = Vector2.ZERO
+func _on_jump_button_pressed() -> void:
+	var current := get_tree().current_scene
+	if current == null:
+		return
+	var player := current.find_child("Player", true, false)
+	if player and player.has_method("trigger_jump"):
+		player.trigger_jump()
 
