@@ -13,6 +13,6 @@
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(150, 300)
 
-[node name="hud" parent="." instance=ExtResource("3_hud")]
+[node name="Canvas" type="CanvasLayer" parent="."]
 
-
+[node name="Hud" parent="Canvas" instance=ExtResource("3_hud")]
