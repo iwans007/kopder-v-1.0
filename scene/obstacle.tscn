@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://script/obstacle.gd" id="2_obstacle_script"]
+
+[sub_resource type="RectangleShape2D" id="1_RectangleShape2D"]
+size = Vector2(40, 60)
+
+[node name="Obstacle" type="Area2D"]
+script = ExtResource("2_obstacle_script")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-20, -30, 20, -30, 20, 30, -20, 30)
+color = Color(1, 0.2, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1_RectangleShape2D")

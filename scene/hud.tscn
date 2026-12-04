@@ -17,7 +17,30 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.1, 1.0, 0.5, 0.9)
 
-[node name="JumpButton" type="Button"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Action"]
+bg_color = Color(0.16, 0.56, 0.96, 0.9)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+;==============
+; HUD ROOT
+;==============
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+;==============
+; JUMP BUTTON
+;==============
+
+[node name="JumpButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -36,16 +59,19 @@ text = "LOMPAT"
 script = ExtResource("1_hud_script")
 
 ;==============
-;ui kopi
+; DEBUG PANEL
 ;==============
 
 [node name="DebugPanel" type="PanelContainer" parent="."]
-layout_mode = 0
-anchors_preset = 1
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0.5
+anchor_right = 0
+anchor_bottom = 0.5
 offset_left = 24
-offset_top = -60
-offset_right = 180
-offset_bottom = 60
+offset_top = -100
+offset_right = 24
+offset_bottom = 100
 grow_horizontal = 1
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_Debug_panel")
@@ -55,12 +81,19 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="BtnAtas" type="Button" parent="DebugPanel/MenuVertical"]
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "AKSI 1"
+text = "tes 1"
+theme_override_styles/normal = SubResource("StyleBoxFlat_Action")
 
 [node name="BtnBawah" type="Button" parent="DebugPanel/MenuVertical"]
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "AKSI 2"
+text = "tes 2"
+theme_override_styles/normal = SubResource("StyleBoxFlat_Action")
 
+[node name="BtnBawah1" type="Button" parent="DebugPanel/MenuVertical"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "tes 3"
+theme_override_styles/normal = SubResource("StyleBoxFlat_Action")
