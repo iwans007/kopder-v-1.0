@@ -1,4 +1,5 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
+
 
 [ext_resource type="PackedScene" path="res://scene/player.tscn" id="1_player"]
 
@@ -8,7 +9,10 @@
 
 [ext_resource type="PackedScene" path="res://scene/obstacle.tscn" id="4_obstacle"]
 
+[ext_resource type="Script" path="res://script/main.gd" id="0_main"]
+
 [node name="Main" type="Node2D"]
+script = ExtResource("0_main")
 
 [node name="Envi" parent="." instance=ExtResource("2_envi")]
 
@@ -19,8 +23,8 @@ position = Vector2(150, 390)
 ;Obstacle
 ;==============================================================================================
 
-[node name="Obstacle" parent="." instance=ExtResource("4_obstacle")]
-position = Vector2(300, 390)
+;[node name="Obstacle" parent="." instance=ExtResource("4_obstacle")]
+;position = Vector2(300, 390)
 
 [node name="Canvas" type="CanvasLayer" parent="."]
 
