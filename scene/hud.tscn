@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://script/hud.gd" id="1_hud_script"]
 
@@ -8,6 +8,14 @@ corner_radius_top_left = 55
 corner_radius_top_right = 55
 corner_radius_bottom_right = 55
 corner_radius_bottom_left = 55
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Debug_panel"]
+bg_color = Color(0.1, 0.8, 0.4, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1, 1.0, 0.5, 0.9)
 
 [node name="JumpButton" type="Button"]
 layout_mode = 1
@@ -26,3 +34,33 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "LOMPAT"
 script = ExtResource("1_hud_script")
+
+;==============
+;ui kopi
+;==============
+
+[node name="DebugPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+anchors_preset = 1
+offset_left = 24
+offset_top = -60
+offset_right = 180
+offset_bottom = 60
+grow_horizontal = 1
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_Debug_panel")
+
+[node name="MenuVertical" type="VBoxContainer" parent="DebugPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnAtas" type="Button" parent="DebugPanel/MenuVertical"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "AKSI 1"
+
+[node name="BtnBawah" type="Button" parent="DebugPanel/MenuVertical"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "AKSI 2"
+
